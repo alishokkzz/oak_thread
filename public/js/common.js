@@ -1,57 +1,73 @@
-const burgerBtn = document.querySelector('.burger-btn');
-const navMenu   = document.querySelector('.nav-menu');
+const burger = document.querySelector('.burger-btn');
+const menu = document.getElementById('menu');
 
-if (burgerBtn && navMenu) {
-  burgerBtn.addEventListener('click', () => {
-    const isOpen = navMenu.classList.toggle('nav-menu--open');
-    burgerBtn.classList.toggle('burger-btn--open', isOpen);
-    burgerBtn.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  navMenu.querySelectorAll('.nav-link').forEach((link) => {
-    link.addEventListener('click', () => {
-      navMenu.classList.remove('nav-menu--open');
-      burgerBtn.classList.remove('burger-btn--open');
-      burgerBtn.setAttribute('aria-expanded', 'false');
-    });
-  });
+function toggleMenu(open) {
+  menu.classList.toggle('nav-menu--open', open);
+  burger.setAttribute('aria-expanded', String(open));
 }
 
-const themeToggle = document.getElementById('theme-toggle');
+burger.addEventListener('click', () => toggleMenu(!menu.classList.contains('nav-menu--open')));
+menu.addEventListener('click', () => toggleMenu(false));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') toggleMenu(false);
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('header')) toggleMenu(false);
+});
 
-if (localStorage.getItem('theme') === 'dark') {
-  document.body.classList.add('dark-theme');
+const theme = document.getElementById('theme-toggle');
+function setTheme(dark) {
+  document.body.classList.toggle('dark-theme', dark);
+  theme.setAttribute('aria-pressed', String(dark));
 }
+setTheme(localStorage.getItem('theme') === 'dark');
+theme.addEventListener('click', () => {
+  const dark = !document.body.classList.contains('dark-theme');
+  setTheme(dark);
+  localStorage.setItem('theme', dark ? 'dark' : 'light');
+});
 
-if (themeToggle) {
-  updateThemeButton();
+const topButton = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => {
+  topButton.classList.toggle('back-top--hidden', window.scrollY < 300);
+});
+topButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-  themeToggle.addEventListener('click', () => {
-    const isDark = document.body.classList.toggle('dark-theme');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    updateThemeButton();
-  });
-}
+// Only the initial page text is translated. User data is never interpreted as markup.
+const language = document.getElementById('language');
+language.value = locale;
+document.documentElement.lang = locale;
+language.addEventListener('change', () => {
+  localStorage.setItem('language', language.value);
+  location.reload();
+});
 
-function updateThemeButton() {
-  if (!themeToggle) return;
-  const isDark = document.body.classList.contains('dark-theme');
-  themeToggle.textContent = isDark ? '☀ Light' : '☾ Dark';
-  themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-}
-
-const backToTopBtn = document.getElementById('back-to-top');
-
-if (backToTopBtn) {
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 300) {
-      backToTopBtn.classList.remove('back-top--hidden');
-    } else {
-      backToTopBtn.classList.add('back-top--hidden');
+if (locale !== 'en') {
+  for (const element of document.body.querySelectorAll('*')) {
+    for (const node of element.childNodes) {
+      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+        const key = node.textContent.trim();
+        node.textContent = node.textContent.replace(key, t(key));
+      }
     }
-  });
+    for (const attr of ['placeholder', 'aria-label', 'alt']) {
+      if (element.hasAttribute(attr)) element.setAttribute(attr, t(element.getAttribute(attr)));
+    }
+  }
+}
 
-  backToTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+// Shared by account, bag and administration. A 204 response has no JSON body.
+async function api(url, method = 'GET', body) {
+  const options = { method };
+  if (body) {
+    options.headers = { 'Content-Type': 'application/json' };
+    options.body = JSON.stringify(body);
+  }
+  const response = await fetch(url, options).catch(() => {
+    throw new Error(t('Could not reach the server. Please try again.'));
   });
+  if (response.status === 204) return;
+  const data = await response.json();
+  if (!response.ok) throw new Error(t(data.error));
+  return data;
 }

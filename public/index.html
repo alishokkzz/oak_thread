@@ -6,11 +6,9 @@
   <title>Oak &amp; Thread — Everyday clothing built to last</title>
   <meta name="description" content="Oak & Thread is a clothing store for everyday wear: natural fabrics, simple cuts, fair prices.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-
+  <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
+  <script src="js/languages.js" defer></script>
   <script src="js/common.js" defer></script>
   <script src="js/index.js" defer></script>
 </head>
@@ -20,33 +18,36 @@
   <header class="header">
     <div class="container header-container">
       <a href="index.html" class="logo">
-        Oak&amp;Thread
+        Oak &amp; Thread
       </a>
 
-      <div class="header-controls">
-        <button id="theme-toggle" class="theme-btn" aria-label="Switch to dark theme">☾ Dark</button>
-        <button class="burger-btn" aria-label="Toggle menu" aria-expanded="false">
-          <svg class="burger-icon icon-open" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg class="burger-icon icon-close" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-
       <nav aria-label="Main navigation">
-        <ul class="nav-menu">
-          <li><a href="index.html" aria-current="page" class="nav-link active">Main</a></li>
+        <ul class="nav-menu" id="menu">
+          <li><a href="index.html" aria-current="page" class="nav-link active">Home</a></li>
           <li><a href="shop.html" class="nav-link">Shop</a></li>
           <li><a href="stores.html" class="nav-link">Stores</a></li>
           <li><a href="about.html" class="nav-link">About</a></li>
         </ul>
       </nav>
+      <div class="header-controls">
+        <select id="language" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+          <option value="kk">ҚАЗ</option>
+        </select>
+        <button id="theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+        <a class="account-link" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+        <button class="burger-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="container hero-section">
       <div class="hero-content">
+        <p class="section-tag">Almaty · Est. 2022</p>
         <h1 class="hero-title">
-          Clothes you reach for every morning.
+          Clothes you reach for <em>every morning.</em>
         </h1>
         <p class="hero-text">
           Natural fabrics, simple cuts and fair prices.
@@ -56,7 +57,7 @@
         </a>
       </div>
       <div class="hero-image-wrap">
-        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=80" alt="Model wearing a linen jacket" class="cover-image">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=80" alt="Model in a yellow outfit" class="cover-image">
       </div>
     </section>
 
@@ -142,7 +143,7 @@
       <form id="subscribe-form" class="news-form" action="#" method="post" novalidate>
         <div class="form-field-wrap">
           <label for="sub-email" class="sr-only">Email address</label>
-          <input id="sub-email" name="email" type="email" maxlength="254" placeholder="you@example.com" class="news-input" autocomplete="email">
+          <input id="sub-email" name="email" type="email" maxlength="254" placeholder="you@example.com" aria-describedby="email-error" class="news-input" autocomplete="email">
           <span id="email-error" class="field-error hidden" role="alert"></span>
         </div>
         <button type="submit" class="btn btn-primary">Subscribe</button>
@@ -156,14 +157,14 @@
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <a href="index.html" class="logo footer-logo">Oak&amp;Thread</a>
+        <a href="index.html" class="logo footer-logo">Oak &amp; Thread</a>
         <p class="footer-desc">Everyday clothing in natural fabrics. Designed to last.</p>
       </div>
 
       <nav aria-label="Footer navigation">
         <h2 class="footer-col-title">Pages</h2>
         <ul class="footer-links">
-          <li><a href="index.html" class="footer-link">Main</a></li>
+          <li><a href="index.html" class="footer-link">Home</a></li>
           <li><a href="shop.html" class="footer-link">Shop</a></li>
           <li><a href="stores.html" class="footer-link">Stores</a></li>
           <li><a href="about.html" class="footer-link">About</a></li>
@@ -191,7 +192,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p class="container copyright">&copy; 2026 Oak&amp;Thread. All rights reserved.</p>
+      <p class="container copyright">&copy; 2026 Oak &amp; Thread. All rights reserved.</p>
     </div>
   </footer>
   <button id="back-to-top" class="back-top back-top--hidden" aria-label="Back to top">↑</button>

@@ -53,6 +53,6 @@ if (subscribeForm) {
 }
 
 function showError(element, message) {
-  element.textContent = message;
+  element.textContent = t(message);
   element.classList.remove('hidden');
 }

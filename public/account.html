@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account — Oak &amp; Thread</title>
+  <meta name="description" content="Oak & Thread is a clothing store for everyday wear: natural fabrics, simple cuts, fair prices.">
+
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/languages.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/account.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header-container">
+      <a href="index.html" class="logo">
+        Oak &amp; Thread
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-menu" id="menu" id="menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="stores.html" class="nav-link">Stores</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+      </div>
+  </header>
+
+  <main class="container account">
+    <h1>My account</h1>
+    <p id="account-message" role="status">Loading…</p>
+    <form class="stack" id="auth-form" hidden>
+      <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
+      <small>Use 8 to 128 characters.</small>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+      <button type="button" class="text-link" id="switch-auth">Create an account</button>
+    </form>
+    <div id="profile" hidden>
+      <div class="section-header-flex">
+        <strong id="identity"></strong>
+        <button class="text-link" id="logout">Sign out</button>
+      </div>
+      <a class="btn btn-primary" href="shop.html">Shop collection</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo footer-logo">Oak &amp; Thread</a>
+        <p class="footer-desc">Everyday clothing in natural fabrics. Designed to last.</p>
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <h2 class="footer-col-title">Pages</h2>
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">Home</a></li>
+          <li><a href="shop.html" class="footer-link">Shop</a></li>
+          <li><a href="stores.html" class="footer-link">Stores</a></li>
+          <li><a href="about.html" class="footer-link">About</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-col-title">Contacts</h2>
+        <address class="footer-address">
+        <ul class="footer-links">
+          <li><a href="tel:+77001234567" class="footer-link">+7 700 123 45 67</a></li>
+          <li><a href="mailto:hello@oakandthread.com" class="footer-link">hello@oakandthread.com</a></li>
+          <li>Almaty, Abay Ave 10</li>
+        </ul>
+        </address>
+      </div>
+
+      <div>
+        <h2 class="footer-col-title">Stay in touch</h2>
+        <ul class="footer-links">
+          <li><a href="index.html#newsletter" class="footer-link">Newsletter</a></li>
+          <li><a href="stores.html#locations" class="footer-link">Store hours</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="container copyright">&copy; 2026 Oak &amp; Thread. All rights reserved.</p>
+    </div>
+  </footer>
+  <button id="back-to-top" class="back-top back-top--hidden" aria-label="Back to top">↑</button>
+
+</body>
+</html>

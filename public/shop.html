@@ -6,11 +6,9 @@
   <title>Shop — Oak &amp; Thread</title>
   <meta name="description" content="Explore the Oak & Thread clothing collection: natural fabrics, timeless essentials.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-
+  <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
+  <script src="js/languages.js" defer></script>
   <script src="js/common.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/shop.js" defer></script>
@@ -21,34 +19,36 @@
   <header class="header">
     <div class="container header-container">
       <a href="index.html" class="logo">
-        Oak&amp;Thread
+        Oak &amp; Thread
       </a>
 
-      <div class="header-controls">
-        <button id="theme-toggle" class="theme-btn" aria-label="Switch to dark theme">☾ Dark</button>
-        <button class="burger-btn" aria-label="Toggle menu" aria-expanded="false">
-          <svg class="burger-icon icon-open" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg class="burger-icon icon-close" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-
       <nav aria-label="Main navigation">
-        <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">Main</a></li>
+        <ul class="nav-menu" id="menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="shop.html" aria-current="page" class="nav-link active">Shop</a></li>
           <li><a href="stores.html" class="nav-link">Stores</a></li>
           <li><a href="about.html" class="nav-link">About</a></li>
         </ul>
       </nav>
+      <div class="header-controls">
+        <select id="language" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+          <option value="kk">ҚАЗ</option>
+        </select>
+        <button id="theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+        <a class="account-link" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+        <button class="burger-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="page-header-section">
       <div class="container">
-        <h1 class="page-title">All Collection</h1>
+        <h1 class="page-title">The collection</h1>
         <p class="page-subtitle">
-          Thoughtful essentials, effortless layers, and natural fabrics designed to move with you through every day.
+          Everyday pieces in cotton, linen and wool.
         </p>
       </div>
     </section>
@@ -65,7 +65,7 @@
           aria-label="Search products"
         >
         <select id="sort-select" class="sort-select" aria-label="Sort products">
-          <option value="default">Sort: Default</option>
+          <option value="default">Newest first</option>
           <option value="price-asc">Price: Low → High</option>
           <option value="price-desc">Price: High → Low</option>
           <option value="name-asc">Name: A → Z</option>
@@ -90,8 +90,8 @@
 
     <section class="care-banner-section">
       <div class="container care-card">
-        <h2 class="section-title" style="color: var(--color-bone);">Garment Care Guide</h2>
-        <p style="margin-top: 0.75rem; color: var(--color-stone);">How to make natural linen and organic cotton last for generations.</p>
+        <h2 class="section-title">Garment Care Guide</h2>
+        <p>How to make natural linen and organic cotton last for generations.</p>
         <ul class="care-list">
           <li><strong>Wash cold:</strong> Keep water temperature at 30°C to preserve color.</li>
           <li><strong>Air dry:</strong> Hang naturally instead of machine drying to avoid shrinkage.</li>
@@ -104,14 +104,14 @@
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <a href="index.html" class="logo footer-logo">Oak&amp;Thread</a>
+        <a href="index.html" class="logo footer-logo">Oak &amp; Thread</a>
         <p class="footer-desc">Everyday clothing in natural fabrics. Designed to last.</p>
       </div>
 
       <nav aria-label="Footer navigation">
         <h2 class="footer-col-title">Pages</h2>
         <ul class="footer-links">
-          <li><a href="index.html" class="footer-link">Main</a></li>
+          <li><a href="index.html" class="footer-link">Home</a></li>
           <li><a href="shop.html" class="footer-link">Shop</a></li>
           <li><a href="stores.html" class="footer-link">Stores</a></li>
           <li><a href="about.html" class="footer-link">About</a></li>
@@ -139,7 +139,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p class="container copyright">&copy; 2026 Oak&amp;Thread. All rights reserved.</p>
+      <p class="container copyright">&copy; 2026 Oak &amp; Thread. All rights reserved.</p>
     </div>
   </footer>
   <div id="product-modal" class="modal-overlay modal--hidden" role="dialog" aria-modal="true" aria-labelledby="modal-name">

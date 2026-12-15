@@ -6,11 +6,9 @@
   <title>About Us — Oak &amp; Thread</title>
   <meta name="description" content="Learn more about Oak & Thread: our mission, natural fabrics, and everyday clothing.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-
+  <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
+  <script src="js/languages.js" defer></script>
   <script src="js/common.js" defer></script>
 </head>
 
@@ -19,25 +17,27 @@
   <header class="header">
     <div class="container header-container">
       <a href="index.html" class="logo">
-        Oak&amp;Thread
+        Oak &amp; Thread
       </a>
 
-      <div class="header-controls">
-        <button id="theme-toggle" class="theme-btn" aria-label="Switch to dark theme">☾ Dark</button>
-        <button class="burger-btn" aria-label="Toggle menu" aria-expanded="false">
-          <svg class="burger-icon icon-open" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg class="burger-icon icon-close" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-
       <nav aria-label="Main navigation">
-        <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">Main</a></li>
+        <ul class="nav-menu" id="menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="shop.html" class="nav-link">Shop</a></li>
           <li><a href="stores.html" class="nav-link">Stores</a></li>
           <li><a href="about.html" aria-current="page" class="nav-link active">About</a></li>
         </ul>
       </nav>
+      <div class="header-controls">
+        <select id="language" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+          <option value="kk">ҚАЗ</option>
+        </select>
+        <button id="theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+        <a class="account-link" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+        <button class="burger-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
     </div>
   </header>
 
@@ -45,7 +45,7 @@
     <section class="container philosophy-section">
       <p class="section-tag">Our Philosophy</p>
       <h1 class="philosophy-title">
-        We design clothes for real life, not runways. Simple, honest, and built to last.
+        We make everyday clothes for people who wear their favourites for years.
       </h1>
     </section>
 
@@ -61,18 +61,10 @@
         <h2 class="section-title center">How Oak &amp; Thread Came to Be</h2>
 
         <div class="journey-timeline">
-          <p>
-            <strong>2022 — The Spark of an Idea.</strong> It all started in a small workshop in Almaty. Two friends, tired of fast fashion that lost its form after three washes and synthetic fabrics that didn't let skin breathe, decided to create something different. The goal was modest: sew a batch of perfect, heavy-cotton shirts that they themselves would want to wear every day.
-          </p>
-          <p>
-            <strong>2023 — Searching for True Quality.</strong> The hardest part was finding the right materials. We spent nearly eight months traveling across regional textile mills, testing dozens of fabrics until we found certified suppliers who shared our obsession with longevity. That’s when the name <em>Oak & Thread</em> was born: combining the strength of oak wood with the timeless craftsmanship of the thread.
-          </p>
-          <p>
-            <strong>2024 — From Studio to First Store.</strong> What started as an online side-project quickly resonated with people. By autumn, we opened our very first flagship store. Instead of sterile display cases, we designed a warm, wooden interior where people could slow down, touch the linen, and feel the weight of quality knitwear.
-          </p>
-          <p>
-            <strong>Today and Beyond.</strong> Today, Oak & Thread has grown into a close-knit community of minimalists and comfort-seekers. We continue expanding our collections in Almaty and Astana, staying true to our core promise: no middlemen, no overpricing, and absolute transparency in every stitch.
-          </p>
+          <p><strong>2022</strong> Two friends made their first batch of heavy cotton shirts in a small Almaty workshop.</p>
+          <p><strong>2023</strong> Eight months of fabric trials led us to local mills and a name for the label, Oak &amp; Thread.</p>
+          <p><strong>2024</strong> We opened our first store so customers could feel the linen and try on our knits.</p>
+          <p><strong>2026</strong> Our stores in Almaty and Astana now share one collection.</p>
         </div>
       </div>
     </section>
@@ -98,14 +90,14 @@
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <a href="index.html" class="logo footer-logo">Oak&amp;Thread</a>
+        <a href="index.html" class="logo footer-logo">Oak &amp; Thread</a>
         <p class="footer-desc">Everyday clothing in natural fabrics. Designed to last.</p>
       </div>
 
       <nav aria-label="Footer navigation">
         <h2 class="footer-col-title">Pages</h2>
         <ul class="footer-links">
-          <li><a href="index.html" class="footer-link">Main</a></li>
+          <li><a href="index.html" class="footer-link">Home</a></li>
           <li><a href="shop.html" class="footer-link">Shop</a></li>
           <li><a href="stores.html" class="footer-link">Stores</a></li>
           <li><a href="about.html" class="footer-link">About</a></li>
@@ -133,7 +125,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p class="container copyright">&copy; 2026 Oak&amp;Thread. All rights reserved.</p>
+      <p class="container copyright">&copy; 2026 Oak &amp; Thread. All rights reserved.</p>
     </div>
   </footer>
   <button id="back-to-top" class="back-top back-top--hidden" aria-label="Back to top">↑</button>
