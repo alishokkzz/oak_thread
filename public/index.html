@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="js/languages.js" defer></script>
   <script src="js/common.js" defer></script>
+  <script src="js/arrivals.js" defer></script>
   <script src="js/index.js" defer></script>
 </head>
 
@@ -37,6 +38,7 @@
         </select>
         <button id="theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
         <a class="account-link" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+        <a class="bag-link" href="account.html#customer-area" aria-label="Shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Zm4 2V6a3 3 0 0 1 6 0v3"/></svg></a>
         <button class="burger-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       </div>
     </div>
@@ -65,15 +67,15 @@
       <h2 id="cat-title" class="section-title">Categories</h2>
 
       <div class="categories-grid">
-        <a href="shop.html" class="category-card cat-tall">
+        <a href="shop.html?category=women" class="category-card cat-tall">
           <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&q=80" alt="Women's clothing" class="cover-image zoom-img">
           <span class="category-label">Women</span>
         </a>
-        <a href="shop.html" class="category-card cat-normal">
+        <a href="shop.html?category=men" class="category-card cat-normal">
           <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=900&q=80" alt="Men's clothing" class="cover-image zoom-img">
           <span class="category-label">Men</span>
         </a>
-        <a href="shop.html" class="category-card cat-normal">
+        <a href="shop.html?category=accessories" class="category-card cat-normal">
           <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&q=80" alt="Accessories" class="cover-image zoom-img">
           <span class="category-label">Accessories</span>
         </a>
@@ -86,35 +88,17 @@
         <a href="shop.html" class="see-all-link">See all</a>
       </div>
 
-      <div class="products-grid">
+      <p id="arrivals-status" role="status">Loading…</p>
+      <div id="arrivals" class="products-grid"></div>
+      <template id="arrival-template">
         <article class="product-card">
           <a href="shop.html" class="product-link">
-            <div class="product-img-wrap">
-              <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=600&q=80" alt="Oversized linen shirt" class="cover-image" loading="lazy">
-            </div>
-            <h3 class="product-name">Oversized linen shirt</h3>
-            <p class="product-price">$64</p>
+            <div class="product-img-wrap"><img src="mark.svg" alt="" class="cover-image" loading="lazy"></div>
+            <h3 class="product-name">Product</h3>
+            <p class="product-price"></p>
           </a>
         </article>
-        <article class="product-card">
-          <a href="shop.html" class="product-link">
-            <div class="product-img-wrap">
-              <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80" alt="Wide-leg cotton trousers" class="cover-image" loading="lazy">
-            </div>
-            <h3 class="product-name">Wide-leg cotton trousers</h3>
-            <p class="product-price">$72</p>
-          </a>
-        </article>
-        <article class="product-card">
-          <a href="shop.html" class="product-link">
-            <div class="product-img-wrap">
-              <img src="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=600&q=80" alt="Heavyweight knit sweater" class="cover-image" loading="lazy">
-            </div>
-            <h3 class="product-name">Heavyweight knit sweater</h3>
-            <p class="product-price">$88</p>
-          </a>
-        </article>
-      </div>
+      </template>
     </section>
 
     <section aria-labelledby="why-title" class="why-section">

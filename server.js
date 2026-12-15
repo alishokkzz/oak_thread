@@ -11,6 +11,7 @@ app.use(express.json({ limit: '16kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 auth(app, db);
+require('./orders')(app, db);
 const admin = requireRole('admin');
 
 app.get('/api/products', async (req, res) => {
