@@ -4,7 +4,7 @@ const emailError       = document.getElementById('email-error');
 const subscribeSuccess = document.getElementById('subscribe-success');
 
 if (subscribeForm) {
-  subscribeForm.addEventListener('submit', (e) => {
+  subscribeForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     emailError.textContent = '';
@@ -26,8 +26,29 @@ if (subscribeForm) {
       return;
     }
 
-    subscribeSuccess.classList.remove('hidden');
-    subscribeForm.reset();
+    // R4. Проверки выше остались теми же. Теперь ждём записи в базу.
+    const submit = subscribeForm.querySelector('button');
+    submit.disabled = true;
+    try {
+      const response = await fetch('/api/subscriptions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emailValue })
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        showError(emailError, data.error);
+        return;
+      }
+
+      subscribeSuccess.classList.remove('hidden');
+      subscribeForm.reset();
+    } catch (error) {
+      showError(emailError, 'Could not reach the server. Please try again.');
+    } finally {
+      submit.disabled = false;
+    }
   });
 }
 

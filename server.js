@@ -14,6 +14,24 @@ app.get('/api/products', async (req, res) => {
   res.json(result.rows);
 });
 
+// 4. Подписка с главной страницы. Повторяем проверку даже после проверки в браузере.
+app.post('/api/subscriptions', async (req, res) => {
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  if (!emailRegex.test(email) || email.length > 254) {
+    return res.status(400).json({ error: 'Please enter a valid email.' });
+  }
+  const result = await db.query(
+    `INSERT INTO subscriptions (email) VALUES ($1)
+     ON CONFLICT (email) DO NOTHING RETURNING id`,
+    [email]
+  );
+  if (result.rowCount === 0) {
+    return res.status(400).json({ error: 'This email is already subscribed.' });
+  }
+  res.status(201).json({ message: 'Subscription saved.' });
+});
+
 app.use('/api', (req, res) => res.status(404).json({ error: 'Page not found.' }));
 
 app.use((err, req, res, next) => {
