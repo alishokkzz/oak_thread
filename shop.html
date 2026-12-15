@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop — Oak &amp; Thread</title>
+  <meta name="description" content="Explore the Oak & Thread clothing collection: natural fabrics, timeless essentials.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header-container">
+      <a href="index.html" class="logo">
+        Oak&amp;Thread
+      </a>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="theme-btn" aria-label="Switch to dark theme">☾ Dark</button>
+        <button class="burger-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg class="burger-icon icon-open" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="burger-icon icon-close" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Main</a></li>
+          <li><a href="shop.html" aria-current="page" class="nav-link active">Shop</a></li>
+          <li><a href="stores.html" class="nav-link">Stores</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header-section">
+      <div class="container">
+        <h1 class="page-title">All Collection</h1>
+        <p class="page-subtitle">
+          Thoughtful essentials, effortless layers, and natural fabrics designed to move with you through every day.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="catalog-heading" class="container shop-catalog-section">
+      <h2 id="catalog-heading" class="sr-only">Catalog</h2>
+
+      <div class="shop-toolbar">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search products…"
+          aria-label="Search products"
+        >
+        <select id="sort-select" class="sort-select" aria-label="Sort products">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="name-asc">Name: A → Z</option>
+          <option value="name-desc">Name: Z → A</option>
+        </select>
+      </div>
+
+      <div class="shop-filters">
+        <button type="button" class="filter-btn active" data-category="all">All Items</button>
+        <button type="button" class="filter-btn" data-category="women">Women</button>
+        <button type="button" class="filter-btn" data-category="men">Men</button>
+        <button type="button" class="filter-btn" data-category="outerwear">Outerwear</button>
+        <button type="button" class="filter-btn" data-category="accessories">Accessories</button>
+      </div>
+
+      <div id="products-grid" class="products-grid"></div>
+
+      <p id="empty-message" class="empty-message hidden">
+        No products found. Try a different search or filter.
+      </p>
+    </section>
+
+    <section class="care-banner-section">
+      <div class="container care-card">
+        <h2 class="section-title" style="color: var(--color-bone);">Garment Care Guide</h2>
+        <p style="margin-top: 0.75rem; color: var(--color-stone);">How to make natural linen and organic cotton last for generations.</p>
+        <ul class="care-list">
+          <li><strong>Wash cold:</strong> Keep water temperature at 30°C to preserve color.</li>
+          <li><strong>Air dry:</strong> Hang naturally instead of machine drying to avoid shrinkage.</li>
+          <li><strong>Iron damp:</strong> Steam linen while slightly wet for effortless smoothing.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo footer-logo">Oak&amp;Thread</a>
+        <p class="footer-desc">Everyday clothing in natural fabrics. Designed to last.</p>
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <h2 class="footer-col-title">Pages</h2>
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">Main</a></li>
+          <li><a href="shop.html" class="footer-link">Shop</a></li>
+          <li><a href="stores.html" class="footer-link">Stores</a></li>
+          <li><a href="about.html" class="footer-link">About</a></li>
+        </ul>
+      </nav>
+
+      <address class="footer-address">
+        <h2 class="footer-col-title">Contacts</h2>
+        <ul class="footer-links">
+          <li><a href="tel:+77001234567" class="footer-link">+7 700 123 45 67</a></li>
+          <li><a href="mailto:hello@oakandthread.com" class="footer-link">hello@oakandthread.com</a></li>
+          <li>Almaty, Abay Ave 10</li>
+        </ul>
+      </address>
+
+      <div>
+        <h2 class="footer-col-title">Follow us</h2>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">Instagram</a></li>
+          <li><a href="#" class="footer-link">Telegram</a></li>
+          <li><a href="#" class="footer-link">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="container copyright">&copy; 2026 Oak&amp;Thread. All rights reserved.</p>
+    </div>
+  </footer>
+  <div id="product-modal" class="modal-overlay modal--hidden" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" aria-label="Close modal">✕</button>
+      <div class="modal-img-wrap">
+        <img id="modal-img" src="" alt="" class="cover-image">
+      </div>
+      <div class="modal-body">
+        <span id="modal-category" class="store-badge"></span>
+        <h2 id="modal-name" class="modal-title"></h2>
+        <p id="modal-price" class="modal-price"></p>
+        <p id="modal-desc" class="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <button id="back-to-top" class="back-top back-top--hidden" aria-label="Back to top">↑</button>
+
+</body>
+</html>

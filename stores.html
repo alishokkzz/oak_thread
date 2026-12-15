@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stores — Oak &amp; Thread</title>
+  <meta name="description" content="Visit Oak & Thread physical clothing stores in Almaty and Astana. Find locations, opening hours, and contact details.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="js/common.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header-container">
+      <a href="index.html" class="logo">
+        Oak&amp;Thread
+      </a>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="theme-btn" aria-label="Switch to dark theme">☾ Dark</button>
+        <button class="burger-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg class="burger-icon icon-open" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="burger-icon icon-close" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Main</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="stores.html" aria-current="page" class="nav-link active">Stores</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header-section">
+      <div class="container">
+        <h1 class="page-title">Our Stores</h1>
+        <p class="page-subtitle">
+          Step into our physical spaces to feel the natural fabrics, try on new seasonal arrivals, and get personal styling assistance.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="locations-title" class="stores-section">
+      <div class="container">
+        <h2 id="locations-title" class="sr-only">Store Locations</h2>
+
+        <div class="stores-grid">
+          <article class="store-card">
+            <div class="store-image-wrap">
+              <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=800&q=80" alt="Almaty Flagship store interior" loading="lazy" class="cover-image">
+            </div>
+            <div class="store-content">
+              <span class="store-badge">Flagship Store</span>
+              <h3 class="store-name">Almaty Central</h3>
+              <p class="store-address">Abay Ave 10, Almaty 050000</p>
+              
+              <div class="store-details">
+                <div class="detail-row">
+                  <strong>Hours:</strong>
+                  <span>Mon – Sun: 10:00 AM – 9:00 PM</span>
+                </div>
+                <div class="detail-row">
+                  <strong>Phone:</strong>
+                  <span><a href="tel:+77001234567">+7 700 123 45 67</a></span>
+                </div>
+                <div class="detail-row">
+                  <strong>Services:</strong>
+                  <span>Styling consultations, Click &amp; Collect, Alterations</span>
+                </div>
+              </div>
+
+              <a href="#" class="btn btn-primary btn-store">Get directions</a>
+            </div>
+          </article>
+
+          <article class="store-card">
+            <div class="store-image-wrap">
+              <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="Astana showroom" loading="lazy" class="cover-image">
+            </div>
+            <div class="store-content">
+              <span class="store-badge">Showroom &amp; Shop</span>
+              <h3 class="store-name">Astana Mega Silk Way</h3>
+              <p class="store-address">Qabanbay Batyr Ave 62, Astana 010000</p>
+              
+              <div class="store-details">
+                <div class="detail-row">
+                  <strong>Hours:</strong>
+                  <span>Mon – Sun: 10:00 AM – 10:00 PM</span>
+                </div>
+                <div class="detail-row">
+                  <strong>Phone:</strong>
+                  <span><a href="tel:+77009876543">+7 700 987 65 43</a></span>
+                </div>
+                <div class="detail-row">
+                  <strong>Services:</strong>
+                  <span>Click &amp; Collect, Seasonal Collections, Gift Cards</span>
+                </div>
+              </div>
+
+              <a href="#" class="btn btn-primary btn-store">Get directions</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit-banner">
+      <div class="container visit-grid">
+        <div>
+          <h2 class="visit-title">Visiting our stores</h2>
+          <p class="visit-desc">
+            All our locations accept both cash and contactless cards. We provide complimentary eco-cotton shopping bags and recycling drop-offs for old garments.
+          </p>
+        </div>
+        <div class="services-subgrid">
+          <div class="service-card">
+            <h3 class="service-card-title">Try Before You Buy</h3>
+            <p class="service-card-desc">Spacious fitting rooms with adjustable warm lighting.</p>
+          </div>
+          <div class="service-card">
+            <h3 class="service-card-title">Expert Assistance</h3>
+            <p class="service-card-desc">Our advisors can help you match sizes and capsule pieces.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo footer-logo">Oak&amp;Thread</a>
+        <p class="footer-desc">Everyday clothing in natural fabrics. Designed to last.</p>
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <h2 class="footer-col-title">Pages</h2>
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">Main</a></li>
+          <li><a href="shop.html" class="footer-link">Shop</a></li>
+          <li><a href="stores.html" class="footer-link">Stores</a></li>
+          <li><a href="about.html" class="footer-link">About</a></li>
+        </ul>
+      </nav>
+
+      <address class="footer-address">
+        <h2 class="footer-col-title">Contacts</h2>
+        <ul class="footer-links">
+          <li><a href="tel:+77001234567" class="footer-link">+7 700 123 45 67</a></li>
+          <li><a href="mailto:hello@oakandthread.com" class="footer-link">hello@oakandthread.com</a></li>
+          <li>Almaty, Abay Ave 10</li>
+        </ul>
+      </address>
+
+      <div>
+        <h2 class="footer-col-title">Follow us</h2>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">Instagram</a></li>
+          <li><a href="#" class="footer-link">Telegram</a></li>
+          <li><a href="#" class="footer-link">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="container copyright">&copy; 2026 Oak&amp;Thread. All rights reserved.</p>
+    </div>
+  </footer>
+  <button id="back-to-top" class="back-top back-top--hidden" aria-label="Back to top">↑</button>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oak &amp; Thread — Everyday clothing built to last</title>
+  <meta name="description" content="Oak & Thread is a clothing store for everyday wear: natural fabrics, simple cuts, fair prices.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/index.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header-container">
+      <a href="index.html" class="logo">
+        Oak&amp;Thread
+      </a>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="theme-btn" aria-label="Switch to dark theme">☾ Dark</button>
+        <button class="burger-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg class="burger-icon icon-open" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="burger-icon icon-close" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" aria-current="page" class="nav-link active">Main</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="stores.html" class="nav-link">Stores</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Clothes you reach for every morning.
+        </h1>
+        <p class="hero-text">
+          Natural fabrics, simple cuts and fair prices.
+        </p>
+        <a href="shop.html" class="btn btn-primary">
+          Shop collection
+        </a>
+      </div>
+      <div class="hero-image-wrap">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=80" alt="Model wearing a linen jacket" class="cover-image">
+      </div>
+    </section>
+
+    <section aria-labelledby="cat-title" class="container categories-section">
+      <h2 id="cat-title" class="section-title">Categories</h2>
+
+      <div class="categories-grid">
+        <a href="shop.html" class="category-card cat-tall">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&q=80" alt="Women's clothing" class="cover-image zoom-img">
+          <span class="category-label">Women</span>
+        </a>
+        <a href="shop.html" class="category-card cat-normal">
+          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=900&q=80" alt="Men's clothing" class="cover-image zoom-img">
+          <span class="category-label">Men</span>
+        </a>
+        <a href="shop.html" class="category-card cat-normal">
+          <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&q=80" alt="Accessories" class="cover-image zoom-img">
+          <span class="category-label">Accessories</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="new-title" class="container arrivals-section">
+      <div class="section-header-flex">
+        <h2 id="new-title" class="section-title">New arrivals</h2>
+        <a href="shop.html" class="see-all-link">See all</a>
+      </div>
+
+      <div class="products-grid">
+        <article class="product-card">
+          <a href="shop.html" class="product-link">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=600&q=80" alt="Oversized linen shirt" class="cover-image" loading="lazy">
+            </div>
+            <h3 class="product-name">Oversized linen shirt</h3>
+            <p class="product-price">$64</p>
+          </a>
+        </article>
+        <article class="product-card">
+          <a href="shop.html" class="product-link">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80" alt="Wide-leg cotton trousers" class="cover-image" loading="lazy">
+            </div>
+            <h3 class="product-name">Wide-leg cotton trousers</h3>
+            <p class="product-price">$72</p>
+          </a>
+        </article>
+        <article class="product-card">
+          <a href="shop.html" class="product-link">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=600&q=80" alt="Heavyweight knit sweater" class="cover-image" loading="lazy">
+            </div>
+            <h3 class="product-name">Heavyweight knit sweater</h3>
+            <p class="product-price">$88</p>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="why-title" class="why-section">
+      <div class="container why-grid">
+        <h2 id="why-title" class="why-main-title">
+          Built to last.
+        </h2>
+
+        <div class="why-list">
+          <article class="why-item">
+            <h3 class="why-item-title">Natural fabrics</h3>
+            <p class="why-item-text">Certified cotton, linen and wool that feel good on the skin.</p>
+          </article>
+          <article class="why-item">
+            <h3 class="why-item-title">Fair prices</h3>
+            <p class="why-item-text">Direct sales from our own stores and website without middlemen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="news-title" class="container news-section">
+      <h2 id="news-title" class="section-title">Get 10% off</h2>
+      <p class="news-desc">Subscribe to get updates on new arrivals and store events.</p>
+
+      <form id="subscribe-form" class="news-form" action="#" method="post" novalidate>
+        <div class="form-field-wrap">
+          <label for="sub-email" class="sr-only">Email address</label>
+          <input id="sub-email" name="email" type="email" placeholder="you@example.com" class="news-input" autocomplete="email">
+          <span id="email-error" class="field-error hidden" role="alert"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <p id="subscribe-success" class="form-success hidden" role="status">
+        🎉 You're in! Check your inbox for your 10% discount code.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo footer-logo">Oak&amp;Thread</a>
+        <p class="footer-desc">Everyday clothing in natural fabrics. Designed to last.</p>
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <h2 class="footer-col-title">Pages</h2>
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">Main</a></li>
+          <li><a href="shop.html" class="footer-link">Shop</a></li>
+          <li><a href="stores.html" class="footer-link">Stores</a></li>
+          <li><a href="about.html" class="footer-link">About</a></li>
+        </ul>
+      </nav>
+
+      <address class="footer-address">
+        <h2 class="footer-col-title">Contacts</h2>
+        <ul class="footer-links">
+          <li><a href="tel:+77001234567" class="footer-link">+7 700 123 45 67</a></li>
+          <li><a href="mailto:hello@oakandthread.com" class="footer-link">hello@oakandthread.com</a></li>
+          <li>Almaty, Abay Ave 10</li>
+        </ul>
+      </address>
+
+      <div>
+        <h2 class="footer-col-title">Follow us</h2>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">Instagram</a></li>
+          <li><a href="#" class="footer-link">Telegram</a></li>
+          <li><a href="#" class="footer-link">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="container copyright">&copy; 2026 Oak&amp;Thread. All rights reserved.</p>
+    </div>
+  </footer>
+  <button id="back-to-top" class="back-top back-top--hidden" aria-label="Back to top">↑</button>
+
+</body>
+</html>
