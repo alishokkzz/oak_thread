@@ -1,0 +1,20 @@
+-- Oak & Thread | PostgreSQL
+-- Run this file first in a new database, then run seed.sql once.
+-- The column names match the fields used by shop.js.
+
+CREATE TABLE IF NOT EXISTS products (
+    id          SERIAL PRIMARY KEY,
+    name        VARCHAR(120) NOT NULL CHECK (TRIM(name) <> ''),
+    category    VARCHAR(30) NOT NULL
+                CHECK (category IN ('women', 'men', 'outerwear', 'accessories')),
+    price       INTEGER NOT NULL CHECK (price > 0),  -- whole US dollars
+    image       TEXT NOT NULL CHECK (TRIM(image) <> ''),
+    description TEXT NOT NULL CHECK (TRIM(description) <> '')
+);
+
+-- The server validates and lowercases the email before inserting it.
+CREATE TABLE IF NOT EXISTS subscriptions (
+    id         SERIAL PRIMARY KEY,
+    email      VARCHAR(254) NOT NULL UNIQUE CHECK (TRIM(email) <> ''),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
