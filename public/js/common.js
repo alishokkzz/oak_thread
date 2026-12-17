@@ -71,3 +71,11 @@ async function api(url, method = 'GET', body) {
   if (!response.ok) throw new Error(t(data.error));
   return data;
 }
+
+// Insert dynamic data as plain text.
+function element(tag, text = '', className = '') {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
+}

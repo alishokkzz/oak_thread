@@ -1,0 +1,55 @@
+const bag = document.getElementById('bag-items');
+const bagStatus = document.getElementById('bag-status');
+
+async function loadBag() {
+  try {
+    const items = await api('/api/cart');
+    bag.replaceChildren();
+    let total = 0;
+    for (const item of items) {
+      bag.append(bagRow(item));
+      total += item.price * item.quantity;
+    }
+    if (!items.length) bag.textContent = t('Your bag is empty.');
+    document.getElementById('total').textContent = t('Total') + ' · $' + total;
+    document.getElementById('checkout').hidden = !items.length;
+  } catch (error) {
+    bagStatus.textContent = error.message;
+  }
+}
+
+function bagRow(item) {
+  const row = element('article', '', 'bag-row');
+  const photo = element('img');
+  photo.src = item.image;
+  photo.alt = item.name;
+  const details = element('div');
+  details.append(element('strong', item.name), element('p', '$' + item.price * item.quantity));
+  row.append(photo, details);
+
+  function action(label, quantity) {
+    const button = element('button', label);
+    button.disabled = quantity > 99;
+    button.setAttribute('aria-label', label + ' ' + item.name);
+    button.addEventListener('click', () => changeBag(item.id, quantity));
+    return button;
+  }
+  const minus = action('−', item.quantity - 1);
+  minus.disabled = item.quantity === 1;
+  row.append(minus, element('span', item.quantity), action('+', item.quantity + 1), action(t('Remove'), 0));
+  return row;
+}
+
+async function changeBag(id, quantity) {
+  bagStatus.textContent = '';
+  bag.inert = true;
+  try {
+    if (quantity === 0) await api('/api/cart/' + id, 'DELETE');
+    else await api('/api/cart/' + id, 'PUT', { quantity });
+    await loadBag();
+  } catch (error) {
+    bagStatus.textContent = error.message;
+  } finally {
+    bag.inert = false;
+  }
+}

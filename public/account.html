@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="js/languages.js" defer></script>
   <script src="js/common.js" defer></script>
+  <script src="js/bag.js" defer></script>
   <script src="js/account.js" defer></script>
 </head>
 
@@ -37,6 +38,7 @@
         </select>
         <button id="theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
         <a class="account-link" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+        <a class="bag-link" href="account.html#customer-area" aria-label="Shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Zm4 2V6a3 3 0 0 1 6 0v3"/></svg></a>
         <button class="burger-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       </div>
     </div>
@@ -57,7 +59,19 @@
         <strong id="identity"></strong>
         <button class="text-link" id="logout">Sign out</button>
       </div>
-      <a class="btn btn-primary" href="shop.html">Shop collection</a>
+      <div id="customer-area" hidden>
+        <section>
+          <div class="section-header-flex">
+            <h2>Shopping bag</h2>
+            <a class="text-link" href="shop.html">Shop collection</a>
+          </div>
+          <div id="bag-items"></div>
+          <div id="checkout" hidden>
+            <strong id="total"></strong>
+          </div>
+          <p role="status" id="bag-status"></p>
+        </section>
+      </div>
     </div>
   </main>
 
