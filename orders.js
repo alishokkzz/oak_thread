@@ -50,4 +50,20 @@ module.exports = function orders(app, db) {
     if (!result.rowCount) return res.status(404).json({ error: 'Product not found.' });
     res.status(204).end();
   });
+
+  // One statement: move only this buyer's items into a dated price snapshot.
+  app.post('/api/orders', customer, async (req, res) => {
+    const result = await db.query(
+      `WITH bag AS (
+          DELETE FROM cart_items WHERE user_id = $1 RETURNING product_id, quantity
+       )
+       INSERT INTO orders (user_id, items, total)
+       SELECT $1, jsonb_agg(jsonb_build_object('name', p.name, 'price', p.price, 'quantity', b.quantity)),
+              SUM(p.price::bigint * b.quantity)
+       FROM bag b JOIN products p ON p.id = b.product_id
+       HAVING COUNT(*) > 0 RETURNING *`, [req.user.id]
+    );
+    if (!result.rowCount) return res.status(400).json({ error: 'Your bag is empty.' });
+    res.status(201).json(result.rows[0]);
+  });
 };

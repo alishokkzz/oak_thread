@@ -1,5 +1,6 @@
 const bag = document.getElementById('bag-items');
 const bagStatus = document.getElementById('bag-status');
+const buy = document.getElementById('buy');
 
 async function loadBag() {
   try {
@@ -43,6 +44,7 @@ function bagRow(item) {
 async function changeBag(id, quantity) {
   bagStatus.textContent = '';
   bag.inert = true;
+  buy.disabled = true;
   try {
     if (quantity === 0) await api('/api/cart/' + id, 'DELETE');
     else await api('/api/cart/' + id, 'PUT', { quantity });
@@ -51,5 +53,21 @@ async function changeBag(id, quantity) {
     bagStatus.textContent = error.message;
   } finally {
     bag.inert = false;
+    buy.disabled = false;
   }
 }
+
+buy.addEventListener('click', async () => {
+  buy.disabled = true;
+  bag.inert = true;
+  try {
+    const order = await api('/api/orders', 'POST');
+    bagStatus.textContent = t('Order placed') + ' #' + order.id;
+    await loadBag();
+  } catch (error) {
+    bagStatus.textContent = error.message;
+  } finally {
+    buy.disabled = false;
+    bag.inert = false;
+  }
+});

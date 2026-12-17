@@ -34,3 +34,12 @@ CREATE TABLE IF NOT EXISTS cart_items (
     quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity BETWEEN 1 AND 99),
     PRIMARY KEY (user_id, product_id)
 );
+
+CREATE TABLE IF NOT EXISTS orders (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id),
+    items JSONB NOT NULL CHECK (jsonb_array_length(items) > 0),
+    total BIGINT NOT NULL CHECK (total > 0),
+    status VARCHAR(12) NOT NULL DEFAULT 'New' CHECK (status IN ('New','Ready','Completed','Cancelled')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
