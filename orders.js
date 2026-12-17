@@ -66,4 +66,9 @@ module.exports = function orders(app, db) {
     if (!result.rowCount) return res.status(400).json({ error: 'Your bag is empty.' });
     res.status(201).json(result.rows[0]);
   });
+
+  app.get('/api/orders', customer, async (req, res) => {
+    const result = await db.query('SELECT * FROM orders WHERE user_id = $1 ORDER BY id DESC', [req.user.id]);
+    res.json(result.rows);
+  });
 };

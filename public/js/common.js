@@ -79,3 +79,17 @@ function element(tag, text = '', className = '') {
   node.textContent = text;
   return node;
 }
+
+function orderRow(order, isAdmin = false) {
+  const row = element('article', '', 'order-row');
+  const detail = element('div');
+  detail.append(element('strong', '#' + order.id + ' · $' + order.total));
+  if (isAdmin) detail.append(element('p', order.email));
+  for (const item of order.items) {
+    detail.append(element('p', item.name + ' × ' + item.quantity + ' · $' + item.price * item.quantity));
+  }
+  detail.append(element('small', new Date(order.created_at).toLocaleString(locale)));
+  row.append(detail);
+  if (!isAdmin) row.append(element('strong', t(order.status)));
+  return row;
+}

@@ -1,6 +1,7 @@
 const bag = document.getElementById('bag-items');
 const bagStatus = document.getElementById('bag-status');
 const buy = document.getElementById('buy');
+const historyList = document.getElementById('history');
 
 async function loadBag() {
   try {
@@ -14,6 +15,11 @@ async function loadBag() {
     if (!items.length) bag.textContent = t('Your bag is empty.');
     document.getElementById('total').textContent = t('Total') + ' · $' + total;
     document.getElementById('checkout').hidden = !items.length;
+
+    const orders = await api('/api/orders');
+    historyList.replaceChildren();
+    if (!orders.length) historyList.textContent = t('No orders yet.');
+    for (const order of orders) historyList.append(orderRow(order));
   } catch (error) {
     bagStatus.textContent = error.message;
   }
