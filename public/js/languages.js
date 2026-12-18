@@ -113,7 +113,10 @@ const translations = {
   "Invalid email or password.": ["Неверная почта или пароль.","Пошта немесе құпиясөз қате."],
   "Email already registered.": ["Этот адрес уже зарегистрирован.","Бұл пошта тіркелген."],
   "Sign in first.": ["Сначала войдите в аккаунт.","Алдымен жүйеге кіріңіз."],
-  "Access denied.": ["Нет доступа.","Рұқсат жоқ."]
+  "Access denied.": ["Нет доступа.","Рұқсат жоқ."],
+  "No new arrivals yet.": ["Новинок пока нет.","Жаңа тауар әлі жоқ."],
+  "Could not load products. Please try again.": ["Не удалось загрузить товары.","Тауарлар жүктелмеді."],
+  "Try again": ["Повторить","Қайталау"]
 };
 
 const languageChoice = localStorage.getItem('language');
