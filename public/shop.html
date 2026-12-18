@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="style.css">
   <script src="js/languages.js" defer></script>
   <script src="js/common.js" defer></script>
-  <script src="js/data.js" defer></script>
   <script src="js/shop.js" defer></script>
 </head>
 
@@ -81,9 +80,18 @@
         <button type="button" class="filter-btn" data-category="accessories">Accessories</button>
       </div>
 
+      <p id="catalog-status" role="status">Loading…</p>
+      <button type="button" id="retry" class="text-link" hidden>Try again</button>
+      <template id="product-template">
+        <button type="button" class="product-card" aria-haspopup="dialog">
+          <span class="product-img-wrap"><img src="mark.svg" class="cover-image" alt="" loading="lazy"></span>
+          <span class="product-name"></span>
+          <span class="product-price"></span>
+        </button>
+      </template>
       <div id="products-grid" class="products-grid"></div>
 
-      <p id="empty-message" class="empty-message hidden">
+      <p id="empty-message" class="empty-message" hidden>
         No products found. Try a different search or filter.
       </p>
     </section>
@@ -142,7 +150,7 @@
       <p class="container copyright">&copy; 2026 Oak &amp; Thread. All rights reserved.</p>
     </div>
   </footer>
-  <div id="product-modal" class="modal-overlay modal--hidden" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+  <dialog id="product-modal" aria-labelledby="modal-name">
     <div class="modal-card">
       <button id="modal-close" class="modal-close" aria-label="Close modal">✕</button>
       <div class="modal-img-wrap">
@@ -155,7 +163,7 @@
         <p id="modal-desc" class="modal-desc"></p>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <button id="back-to-top" class="back-top back-top--hidden" aria-label="Back to top">↑</button>
 

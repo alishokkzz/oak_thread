@@ -176,7 +176,9 @@ h3 { font-size: 1.05rem; font-weight: 600; }
 .empty-message { padding-block: 2rem; }
 .care-card { margin-block: 4rem; padding: clamp(1.5rem, 4vw, 3.5rem); background: var(--tint); border-radius: 12px; }
 .care-card p, .page-subtitle { margin-top: .75rem; }
-.modal-overlay { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: #0a1510a3; }
+dialog { margin: auto; border: 0; background: transparent; max-width: 96vw; border-radius: 12px; }
+dialog::backdrop { background: #0a1510a3; }
+.product-card > span { display: block; }
 .modal-card {
   position: relative;
   display: grid;
