@@ -3,7 +3,7 @@ const bagStatus = document.getElementById('bag-status');
 const buy = document.getElementById('buy');
 const historyList = document.getElementById('history');
 
-async function loadBag() {
+async function loadBag(confirmation = '') {
   try {
     const items = await api('/api/cart');
     bag.replaceChildren();
@@ -21,7 +21,9 @@ async function loadBag() {
     if (!orders.length) historyList.textContent = t('No orders yet.');
     for (const order of orders) historyList.append(orderRow(order));
   } catch (error) {
-    bagStatus.textContent = error.message;
+    bagStatus.textContent = confirmation
+      ? confirmation + ' · ' + t('Refresh the page to see updated orders and bag.')
+      : error.message;
   }
 }
 
@@ -68,8 +70,11 @@ buy.addEventListener('click', async () => {
   bag.inert = true;
   try {
     const order = await api('/api/orders', 'POST');
-    bagStatus.textContent = t('Order placed') + ' #' + order.id;
-    await loadBag();
+    const confirmation = t('Order placed') + ' #' + order.id;
+    bagStatus.textContent = confirmation;
+    bag.replaceChildren();
+    document.getElementById('checkout').hidden = true;
+    await loadBag(confirmation);
   } catch (error) {
     bagStatus.textContent = error.message;
   } finally {
