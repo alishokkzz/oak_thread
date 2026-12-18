@@ -39,7 +39,20 @@ async function showProducts() {
   list.textContent = items.length ? '' : t('No products yet.');
   for (const item of items) {
     const row = element('div', '', 'admin-row');
-    row.append(element('span', item.name + ' · $' + item.price));
+       const remove = element('button', t('Delete'), 'text-link');
+    remove.addEventListener('click', async () => {
+      if (!confirm(t('Delete product?') + ' ' + item.name)) return;
+      try {
+        await api('/api/products/' + item.id, 'DELETE');
+        row.remove();
+        if (!list.children.length) list.textContent = t('No products yet.');
+        adminStatus.textContent = t('Product deleted.');
+      } catch (error) {
+        showError(error);
+        showProducts().catch(showError);
+      }
+    });
+    row.append(element('span', item.name + ' · $' + item.price), remove);
     list.append(row);
   }
 }

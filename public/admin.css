@@ -6,6 +6,7 @@
 #admin-status:empty { display: none; }
 #admin-products, #subscriptions, #admin-orders { max-height: 36rem; overflow: auto; }
 .admin-row { display: flex; gap: 1rem; justify-content: space-between; align-items: center; padding-block: .85rem; border-bottom: 1px solid var(--line); }
+.admin-row button { color: var(--error); flex: none; }
 @media (max-width: 800px) {
   .admin-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .admin-row { flex-wrap: wrap; }
