@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="style.css">
   <script src="js/languages.js" defer></script>
   <script src="js/common.js" defer></script>
-  <script src="js/data.js" defer></script>
   <script src="js/shop.js" defer></script>
 </head>
 
@@ -81,6 +80,8 @@
         <button type="button" class="filter-btn" data-category="accessories">Accessories</button>
       </div>
 
+      <p id="catalog-status" role="status">Loading…</p>
+      <button type="button" id="retry" class="text-link" hidden>Try again</button>
       <div id="products-grid" class="products-grid"></div>
 
       <p id="empty-message" class="empty-message hidden">

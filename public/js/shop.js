@@ -128,4 +128,25 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-filterAndRender();
+const statusLine = document.getElementById('catalog-status');
+let products = [];
+
+async function loadProducts() {
+  statusLine.textContent = t('Loading…');
+  try {
+    const response = await fetch('/api/products');
+    if (!response.ok) throw new Error();
+    products = await response.json();
+    statusLine.textContent = '';
+    filterAndRender();
+  } catch {
+    statusLine.textContent = t('Could not load products. Please try again.');
+    document.getElementById('retry').hidden = false;
+  }
+}
+
+document.getElementById('retry').addEventListener('click', event => {
+  event.target.hidden = true;
+  loadProducts();
+});
+loadProducts();
