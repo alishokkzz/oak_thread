@@ -10,6 +10,13 @@ function showProfile(user) {
   authForm.hidden = Boolean(user);
   profile.hidden = !user;
   if (!user) return;
+  const productId = Number(new URLSearchParams(location.search).get('product'));
+  if (user.role === 'customer' && Number.isInteger(productId) && productId > 0) {
+    location.replace('shop.html?product=' + productId);
+    return;
+  }
+  document.getElementById('customer-area').hidden = user.role !== 'customer';
+  if (user.role === 'customer') loadBag();
   document.getElementById('identity').textContent = user.email + ' · ' + t(user.role);
 }
 

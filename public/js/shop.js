@@ -4,8 +4,11 @@ const search = document.getElementById('search-input');
 const sort = document.getElementById('sort-select');
 const statusLine = document.getElementById('catalog-status');
 const dialog = document.getElementById('product-modal');
+const addButton = document.getElementById('add-item');
+const bagMessage = document.getElementById('bag-message');
 const params = new URLSearchParams(location.search);
 let products = [];
+let selected;
 let category = 'all';
 
 async function loadProducts() {
@@ -57,6 +60,7 @@ function render() {
 }
 
 function openProduct(item) {
+  selected = item;
   const image = document.getElementById('modal-img');
   image.src = item.image;
   image.alt = item.name;
@@ -64,6 +68,7 @@ function openProduct(item) {
   document.getElementById('modal-category').textContent = t(item.category[0].toUpperCase() + item.category.slice(1));
   document.getElementById('modal-price').textContent = '$' + item.price;
   document.getElementById('modal-desc').textContent = item.description;
+  bagMessage.textContent = '';
   dialog.showModal();
   document.body.classList.add('no-scroll');
 }
@@ -86,4 +91,22 @@ dialog.addEventListener('click', event => {
 });
 dialog.addEventListener('close', () => document.body.classList.remove('no-scroll'));
 
+addButton.addEventListener('click', async () => {
+  addButton.disabled = true;
+  const item = selected;
+  try {
+    const user = await api('/api/me');
+    if (!user) {
+      location.href = 'account.html?product=' + item.id;
+      return;
+    }
+    if (user.role !== 'customer') throw new Error(t('Use a customer account to shop.'));
+    const row = await api('/api/cart', 'POST', { productId: item.id });
+    if (selected === item) bagMessage.textContent = t('In your bag') + ' · ' + row.quantity;
+  } catch (error) {
+    bagMessage.textContent = error.message;
+  } finally {
+    addButton.disabled = false;
+  }
+});
 loadProducts();

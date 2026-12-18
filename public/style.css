@@ -179,6 +179,7 @@ h3 { font-size: 1.05rem; font-weight: 600; }
 dialog { margin: auto; border: 0; background: transparent; max-width: 96vw; border-radius: 12px; }
 dialog::backdrop { background: #0a1510a3; }
 .product-card > span { display: block; }
+#bag-message:empty { display: none; }
 .modal-card {
   position: relative;
   display: grid;
@@ -283,3 +284,13 @@ body.no-scroll { overflow: hidden; }
   .header-container .logo { font-size: 1.14rem; }
   .header-controls > * { min-width: 31px; }
 }
+
+#customer-area section { padding-block: 1.5rem; border-top: 1px solid var(--line); }
+#bag-status, #history, #bag-items { margin-top: 1rem; }
+#checkout { margin-block: 1.5rem; display: grid; gap: .65rem; justify-items: start; }
+.bag-row, .order-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.bag-row img { width: 64px; height: 80px; object-fit: cover; border-radius: 4px; }
+.bag-row div, .order-row div { flex: 1 1 12rem; min-width: 0; }
+.bag-row button { padding: .4rem .75rem; border-radius: 5px; background: var(--tint); }
+.order-row small, #checkout p { color: var(--muted); }
+.order-row select { width: auto; max-width: 100%; }
