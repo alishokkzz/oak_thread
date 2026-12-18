@@ -104,7 +104,7 @@ addButton.addEventListener('click', async () => {
     const row = await api('/api/cart', 'POST', { productId: item.id });
     if (selected === item) bagMessage.textContent = t('In your bag') + ' · ' + row.quantity;
   } catch (error) {
-    bagMessage.textContent = error.message;
+    if (selected === item) bagMessage.textContent = error.message;
   } finally {
     addButton.disabled = false;
   }
