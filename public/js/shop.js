@@ -12,6 +12,7 @@ const modalPrice    = document.getElementById('modal-price');
 const modalDesc     = document.getElementById('modal-desc');
 const modalClose    = document.getElementById('modal-close');
 
+const params = new URLSearchParams(location.search);
 let activeCategory = 'all';
 
 function renderCards(items) {
@@ -138,6 +139,13 @@ async function loadProducts() {
     if (!response.ok) throw new Error();
     products = await response.json();
     statusLine.textContent = '';
+    const fromHome = params.get('category');
+    if ([...filterButtons].some(button => button.dataset.category === fromHome)) {
+      activeCategory = fromHome;
+      for (const button of filterButtons) {
+        button.classList.toggle('active', button.dataset.category === activeCategory);
+      }
+    }
     filterAndRender();
   } catch {
     statusLine.textContent = t('Could not load products. Please try again.');
