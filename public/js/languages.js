@@ -138,7 +138,11 @@ const translations = {
   "Cancelled": ["Отменён","Бас тартылды"],
   "No new arrivals yet.": ["Новинок пока нет.","Жаңа тауар әлі жоқ."],
   "Could not load products. Please try again.": ["Не удалось загрузить товары.","Тауарлар жүктелмеді."],
-  "Try again": ["Повторить","Қайталау"]
+  "Try again": ["Повторить","Қайталау"],
+  "Admin panel": ["Панель управления","Басқару тақтасы"],
+  "Subscriptions": ["Подписки","Жазылымдар"],
+  "Refresh": ["Обновить","Жаңарту"],
+  "No subscriptions yet.": ["Подписок пока нет.","Жазылым әлі жоқ."]
 };
 
 const languageChoice = localStorage.getItem('language');

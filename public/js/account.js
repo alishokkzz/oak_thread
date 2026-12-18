@@ -15,6 +15,7 @@ function showProfile(user) {
     location.replace('shop.html?product=' + productId);
     return;
   }
+   document.getElementById('admin-link').hidden = user.role !== 'admin';
   document.getElementById('customer-area').hidden = user.role !== 'customer';
   if (user.role === 'customer') loadBag();
   document.getElementById('identity').textContent = user.email + ' · ' + t(user.role);
