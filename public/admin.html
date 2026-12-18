@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="js/languages.js" defer></script>
   <script src="js/common.js" defer></script>
+    <link rel="stylesheet" href="admin.css">
   <script src="js/admin.js" defer></script>
 </head>
 
@@ -46,7 +47,31 @@
   <main class="container admin">
     <h1>Admin panel</h1>
     <p id="admin-status" role="status">Loading…</p>
-    <div id="admin-area" hidden>
+        <div id="admin-area" hidden>
+      <div class="admin-grid">
+        <section>
+          <h2>Add product</h2>
+          <form id="product-form" class="stack">
+            <label>Product name<input required name="name" maxlength="120"></label>
+            <label>Category
+              <select required name="category">
+                <option value="women">Women</option>
+                <option value="men">Men</option>
+                <option value="accessories">Accessories</option>
+                <option value="outerwear">Outerwear</option>
+              </select>
+            </label>
+            <label>Price ($)<input required type="number" name="price" min="1" step="1" max="2147483647"></label>
+            <label>Photo URL<input required type="url" name="image" maxlength="2048" placeholder="https://…" pattern="https://.+"></label>
+            <label>Description<input required name="description" maxlength="600"></label>
+            <button class="btn btn-primary">Add product</button>
+          </form>
+        </section>
+        <section>
+          <h2>Products</h2>
+          <div id="admin-products"></div>
+        </section>
+      </div>
       <section>
         <div class="section-header-flex">
           <h2>Subscriptions</h2>

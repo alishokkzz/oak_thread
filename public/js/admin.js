@@ -1,4 +1,5 @@
 const adminStatus = document.getElementById('admin-status');
+const productForm = document.getElementById('product-form');
 
 async function openPanel() {
   const user = await api('/api/me');
@@ -12,7 +13,7 @@ async function openPanel() {
 
 async function refresh() {
   adminStatus.textContent = t('Loading…');
-  await showSubscriptions();
+    await Promise.all([showProducts(), showSubscriptions()]);
   adminStatus.textContent = '';
 }
 
@@ -31,6 +32,35 @@ async function showSubscriptions() {
     list.append(row);
   }
 }
+
+async function showProducts() {
+  const list = document.getElementById('admin-products');
+  const items = await api('/api/products');
+  list.textContent = items.length ? '' : t('No products yet.');
+  for (const item of items) {
+    const row = element('div', '', 'admin-row');
+    row.append(element('span', item.name + ' · $' + item.price));
+    list.append(row);
+  }
+}
+
+productForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(productForm));
+  data.price = Number(data.price);
+  const button = productForm.querySelector('button');
+  button.disabled = true;
+  try {
+    await api('/api/products', 'POST', data);
+    productForm.reset();
+    await showProducts();
+    adminStatus.textContent = t('Product added.');
+  } catch (error) {
+    showError(error);
+  } finally {
+    button.disabled = false;
+  }
+});
 
 document.getElementById('refresh').addEventListener('click', () => refresh().catch(showError));
 openPanel().catch(showError);

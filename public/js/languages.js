@@ -140,9 +140,21 @@ const translations = {
   "Could not load products. Please try again.": ["Не удалось загрузить товары.","Тауарлар жүктелмеді."],
   "Try again": ["Повторить","Қайталау"],
   "Admin panel": ["Панель управления","Басқару тақтасы"],
+  "Add product": ["Добавить товар","Тауар қосу"],
+  "Product name": ["Название","Атауы"],
+  "Category": ["Категория","Санат"],
+  "Price ($)": ["Цена ($)","Бағасы ($)"],
+  "Photo URL": ["Ссылка на фото","Фото сілтемесі"],
+  "Description": ["Описание","Сипаттама"],
+  "Products": ["Товары","Тауарлар"],
+  "Product added.": ["Товар добавлен.","Тауар қосылды."],
   "Subscriptions": ["Подписки","Жазылымдар"],
   "Refresh": ["Обновить","Жаңарту"],
-  "No subscriptions yet.": ["Подписок пока нет.","Жазылым әлі жоқ."]
+  "No subscriptions yet.": ["Подписок пока нет.","Жазылым әлі жоқ."],
+  "No products yet.": ["Товаров пока нет.","Тауар әлі жоқ."],
+  "Enter a name (1–120 characters) and a description.": ["Заполните название и описание.","Атауы мен сипаттамасын енгізіңіз."],
+  "Enter a positive whole price in dollars.": ["Введите целую положительную цену.","Бағаны оң бүтін санмен енгізіңіз."],
+  "Use an HTTPS image URL.": ["Укажите HTTPS-ссылку на фото.","Фотоға HTTPS сілтемесін енгізіңіз."]
 };
 
 const languageChoice = localStorage.getItem('language');
