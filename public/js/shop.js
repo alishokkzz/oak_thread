@@ -147,6 +147,8 @@ async function loadProducts() {
       }
     }
     filterAndRender();
+    const item = products.find(product => product.id === Number(params.get('product')));
+    if (item) openModal(item);
   } catch {
     statusLine.textContent = t('Could not load products. Please try again.');
     document.getElementById('retry').hidden = false;
