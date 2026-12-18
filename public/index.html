@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="js/languages.js" defer></script>
   <script src="js/common.js" defer></script>
+  <script src="js/arrivals.js" defer></script>
   <script src="js/index.js" defer></script>
 </head>
 
@@ -86,35 +87,17 @@
         <a href="shop.html" class="see-all-link">See all</a>
       </div>
 
-      <div class="products-grid">
+      <p id="arrivals-status" role="status">Loading…</p>
+      <div id="arrivals" class="products-grid"></div>
+      <template id="arrival-template">
         <article class="product-card">
           <a href="shop.html" class="product-link">
-            <div class="product-img-wrap">
-              <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=600&q=80" alt="Oversized linen shirt" class="cover-image" loading="lazy">
-            </div>
-            <h3 class="product-name">Oversized linen shirt</h3>
-            <p class="product-price">$64</p>
+            <div class="product-img-wrap"><img src="mark.svg" alt="" class="cover-image" loading="lazy"></div>
+            <h3 class="product-name">Product</h3>
+            <p class="product-price"></p>
           </a>
         </article>
-        <article class="product-card">
-          <a href="shop.html" class="product-link">
-            <div class="product-img-wrap">
-              <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80" alt="Wide-leg cotton trousers" class="cover-image" loading="lazy">
-            </div>
-            <h3 class="product-name">Wide-leg cotton trousers</h3>
-            <p class="product-price">$72</p>
-          </a>
-        </article>
-        <article class="product-card">
-          <a href="shop.html" class="product-link">
-            <div class="product-img-wrap">
-              <img src="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=600&q=80" alt="Heavyweight knit sweater" class="cover-image" loading="lazy">
-            </div>
-            <h3 class="product-name">Heavyweight knit sweater</h3>
-            <p class="product-price">$88</p>
-          </a>
-        </article>
-      </div>
+      </template>
     </section>
 
     <section aria-labelledby="why-title" class="why-section">
