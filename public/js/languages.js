@@ -1,6 +1,8 @@
 // Each English phrase has a Russian and a Kazakh version.
 const translations = {
   "Home": ["Главная","Басты бет"],
+  "Catalog": ["Каталог","Каталог"],
+  "Refresh the page to see updated orders and bag.": ["Обновите страницу, чтобы увидеть изменения в заказах и корзине.","Тапсырыстар мен себеттегі өзгерістерді көру үшін бетті жаңартыңыз."],
   "Shop": ["Каталог","Каталог"],
   "Stores": ["Магазины","Дүкендер"],
   "About": ["О нас","Біз туралы"],
