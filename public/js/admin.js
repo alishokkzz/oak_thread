@@ -13,7 +13,7 @@ async function openPanel() {
 
 async function refresh() {
   adminStatus.textContent = t('Loading…');
-    await Promise.all([showProducts(), showSubscriptions()]);
+      await Promise.all([showProducts(), showSubscriptions(), showOrders()]);
   adminStatus.textContent = '';
 }
 
@@ -74,6 +74,36 @@ productForm.addEventListener('submit', async event => {
     button.disabled = false;
   }
 });
+
+async function showOrders() {
+  const list = document.getElementById('admin-orders');
+  const orders = await api('/api/admin/orders');
+  list.textContent = orders.length ? '' : t('No orders yet.');
+  for (const order of orders) {
+    const row = orderRow(order, true);
+    const select = element('select');
+    select.setAttribute('aria-label', t('Order status') + ' #' + order.id);
+    for (const status of ['New', 'Ready', 'Completed', 'Cancelled']) {
+      select.add(new Option(t(status), status));
+    }
+    select.value = order.status;
+    select.addEventListener('change', async () => {
+      select.disabled = true;
+      try {
+        await api('/api/admin/orders/' + order.id, 'PATCH', { status: select.value });
+        order.status = select.value;
+        adminStatus.textContent = t('Status updated.');
+      } catch (error) {
+        select.value = order.status;
+        showError(error);
+      } finally {
+        select.disabled = false;
+      }
+    });
+    row.append(select);
+    list.append(row);
+  }
+}
 
 document.getElementById('refresh').addEventListener('click', () => refresh().catch(showError));
 openPanel().catch(showError);

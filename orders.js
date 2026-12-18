@@ -6,6 +6,7 @@ function validId(id) {
 
 module.exports = function orders(app, db) {
   const customer = requireRole('customer');
+  const admin = requireRole('admin');
 
   app.get('/api/cart', customer, async (req, res) => {
     const result = await db.query(
@@ -70,5 +71,23 @@ module.exports = function orders(app, db) {
   app.get('/api/orders', customer, async (req, res) => {
     const result = await db.query('SELECT * FROM orders WHERE user_id = $1 ORDER BY id DESC', [req.user.id]);
     res.json(result.rows);
+  });
+
+  app.get('/api/admin/orders', admin, async (req, res) => {
+    const result = await db.query(
+      'SELECT o.*, u.email FROM orders o JOIN users u ON u.id = o.user_id ORDER BY o.id DESC'
+    );
+    res.json(result.rows);
+  });
+
+  app.patch('/api/admin/orders/:id', admin, async (req, res) => {
+    const id = Number(req.params.id);
+    const status = req.body?.status;
+    if (!validId(id) || !['New', 'Ready', 'Completed', 'Cancelled'].includes(status)) {
+      return res.status(400).json({ error: 'Invalid order status.' });
+    }
+    const result = await db.query('UPDATE orders SET status = $1 WHERE id = $2', [status, id]);
+    if (!result.rowCount) return res.status(404).json({ error: 'Order not found.' });
+    res.status(204).end();
   });
 };
