@@ -19,12 +19,10 @@ app.get('/api/products', async (req, res) => {
   res.json(result.rows);
 });
 
-// Без этой проверки вызов trim() мог бы сломаться на числе или пустом поле.
 function clean(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-// 2. Администратор добавляет товар.
 app.post('/api/products', admin, async (req, res) => {
   const data = req.body || {};
   const name = clean(data.name);
@@ -46,7 +44,6 @@ app.post('/api/products', admin, async (req, res) => {
     return res.status(400).json({ error: 'Use an HTTPS image URL.' });
   }
 
-  // Значения передаются отдельным массивом. $1 соответствует name, $2 — category.
   const result = await db.query(
     `INSERT INTO products (name, category, price, image, description)
      VALUES ($1, $2, $3, $4, $5) RETURNING *`,
@@ -55,7 +52,6 @@ app.post('/api/products', admin, async (req, res) => {
   res.status(201).json(result.rows[0]);
 });
 
-// 3. Номер товара берём из адреса. Успешный ответ 204 не содержит тела.
 app.delete('/api/products/:id', admin, async (req, res) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id < 1 || id > 2147483647) {
@@ -68,7 +64,6 @@ app.delete('/api/products/:id', admin, async (req, res) => {
   res.status(204).end();
 });
 
-// 4. Подписка с главной страницы. Повторяем проверку даже после проверки в браузере.
 app.post('/api/subscriptions', async (req, res) => {
   const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -86,7 +81,6 @@ app.post('/api/subscriptions', async (req, res) => {
   res.status(201).json({ message: 'Subscription saved.' });
 });
 
-// 5. Список для администратора.
 app.get('/api/subscriptions', admin, async (req, res) => {
   const result = await db.query('SELECT * FROM subscriptions ORDER BY id DESC');
   res.json(result.rows);

@@ -1,4 +1,5 @@
 const adminStatus = document.getElementById('admin-status');
+const refreshButton = document.getElementById('refresh');
 const productForm = document.getElementById('product-form');
 
 async function openPanel() {
@@ -8,13 +9,19 @@ async function openPanel() {
     return;
   }
   document.getElementById('admin-area').hidden = false;
+  refreshButton.hidden = false;
   await refresh();
 }
 
 async function refresh() {
   adminStatus.textContent = t('Loading…');
-      await Promise.all([showProducts(), showSubscriptions(), showOrders()]);
-  adminStatus.textContent = '';
+  refreshButton.disabled = true;
+  try {
+    await Promise.all([showProducts(), showSubscriptions(), showOrders()]);
+    adminStatus.textContent = '';
+  } finally {
+    refreshButton.disabled = false;
+  }
 }
 
 function showError(error) {
@@ -39,9 +46,10 @@ async function showProducts() {
   list.textContent = items.length ? '' : t('No products yet.');
   for (const item of items) {
     const row = element('div', '', 'admin-row');
-       const remove = element('button', t('Delete'), 'text-link');
+    const remove = element('button', t('Delete'), 'text-link');
     remove.addEventListener('click', async () => {
       if (!confirm(t('Delete product?') + ' ' + item.name)) return;
+      remove.disabled = true;
       try {
         await api('/api/products/' + item.id, 'DELETE');
         row.remove();
@@ -49,6 +57,7 @@ async function showProducts() {
         adminStatus.textContent = t('Product deleted.');
       } catch (error) {
         showError(error);
+        remove.disabled = false;
         showProducts().catch(showError);
       }
     });
@@ -66,8 +75,10 @@ productForm.addEventListener('submit', async event => {
   try {
     await api('/api/products', 'POST', data);
     productForm.reset();
-    await showProducts();
     adminStatus.textContent = t('Product added.');
+    await showProducts().catch(() => {
+      adminStatus.textContent = t('Product added. Refresh the list to see it.');
+    });
   } catch (error) {
     showError(error);
   } finally {
@@ -105,5 +116,5 @@ async function showOrders() {
   }
 }
 
-document.getElementById('refresh').addEventListener('click', () => refresh().catch(showError));
+refreshButton.addEventListener('click', () => refresh().catch(showError));
 openPanel().catch(showError);

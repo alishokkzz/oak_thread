@@ -14,19 +14,20 @@ let category = 'all';
 async function loadProducts() {
   statusLine.textContent = t('Loading…');
   try {
-    const response = await fetch('/api/products');
-    if (!response.ok) throw new Error();
-    products = await response.json();
+    products = await api('/api/products');
+    if (!Array.isArray(products)) throw new Error();
     statusLine.textContent = '';
     const fromHome = params.get('category');
     if ([...filters].some(button => button.dataset.category === fromHome)) category = fromHome;
-    render();
-    const item = products.find(product => product.id === Number(params.get('product')));
-    if (item) openProduct(item);
   } catch {
+    products = [];
     statusLine.textContent = t('Could not load products. Please try again.');
     document.getElementById('retry').hidden = false;
+    return;
   }
+  render();
+  const item = products.find(product => product.id === Number(params.get('product')));
+  if (item) openProduct(item);
 }
 
 function render() {

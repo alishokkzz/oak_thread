@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin — Oak &amp; Thread</title>
-  <meta name="description" content="Oak & Thread is a clothing store for everyday wear: natural fabrics, simple cuts, fair prices.">
+  <meta name="description" content="Oak &amp; Thread is a clothing store for everyday wear: natural fabrics, simple cuts, fair prices.">
 
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
   <script src="js/languages.js" defer></script>
   <script src="js/common.js" defer></script>
-    <link rel="stylesheet" href="admin.css">
   <script src="js/admin.js" defer></script>
 </head>
 
@@ -36,23 +36,26 @@
           <option value="ru">RU</option>
           <option value="kk">ҚАЗ</option>
         </select>
-        <button id="theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+        <button type="button" id="theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
         <a class="account-link" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
         <a class="bag-link" href="account.html#customer-area" aria-label="Shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Zm4 2V6a3 3 0 0 1 6 0v3"/></svg></a>
-        <button class="burger-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <button type="button" class="burger-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       </div>
     </div>
   </header>
 
   <main class="container admin">
-    <h1>Admin panel</h1>
+    <div class="section-header-flex">
+      <h1>Admin panel</h1>
+      <button type="button" id="refresh" class="text-link" hidden>Refresh</button>
+    </div>
     <p id="admin-status" role="status">Loading…</p>
-        <div id="admin-area" hidden>
+    <div id="admin-area" hidden>
       <div class="admin-grid">
         <section>
           <h2>Add product</h2>
           <form id="product-form" class="stack">
-            <label>Product name<input required name="name" maxlength="120"></label>
+            <label>Product name<input type="text" required name="name" maxlength="120"></label>
             <label>Category
               <select required name="category">
                 <option value="women">Women</option>
@@ -63,8 +66,8 @@
             </label>
             <label>Price ($)<input required type="number" name="price" min="1" step="1" max="2147483647"></label>
             <label>Photo URL<input required type="url" name="image" maxlength="2048" placeholder="https://…" pattern="https://.+"></label>
-            <label>Description<input required name="description" maxlength="600"></label>
-            <button class="btn btn-primary">Add product</button>
+            <label>Description<input type="text" required name="description" maxlength="600"></label>
+            <button type="submit" class="btn btn-primary">Add product</button>
           </form>
         </section>
         <section>
@@ -73,14 +76,11 @@
         </section>
       </div>
       <section>
-                <h2>Orders</h2>
+        <h2>Orders</h2>
         <div id="admin-orders"></div>
       </section>
       <section>
-        <div class="section-header-flex">
-          <h2>Subscriptions</h2>
-          <button id="refresh" class="text-link">Refresh</button>
-        </div>
+        <h2>Subscriptions</h2>
         <div id="subscriptions"></div>
       </section>
     </div>
@@ -106,11 +106,11 @@
       <div>
         <h2 class="footer-col-title">Contacts</h2>
         <address class="footer-address">
-        <ul class="footer-links">
-          <li><a href="tel:+77001234567" class="footer-link">+7 700 123 45 67</a></li>
-          <li><a href="mailto:hello@oakandthread.com" class="footer-link">hello@oakandthread.com</a></li>
-          <li>Almaty, Abay Ave 10</li>
-        </ul>
+          <ul class="footer-links">
+            <li><a href="tel:+77001234567" class="footer-link">+7&nbsp;700&nbsp;123&nbsp;45&nbsp;67</a></li>
+            <li><a href="mailto:hello@oakandthread.com" class="footer-link">hello@oakandthread.com</a></li>
+            <li>Almaty, Abay Ave 10</li>
+          </ul>
         </address>
       </div>
 
@@ -127,7 +127,7 @@
       <p class="container copyright">&copy; 2026 Oak &amp; Thread. All rights reserved.</p>
     </div>
   </footer>
-  <button id="back-to-top" class="back-top back-top--hidden" aria-label="Back to top">↑</button>
+  <button type="button" id="back-to-top" class="back-top back-top--hidden" aria-label="Back to top">↑</button>
 
 </body>
 </html>

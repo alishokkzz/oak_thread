@@ -1,4 +1,4 @@
-.admin h1 { margin-bottom: 1.5rem; }
+.admin .section-header-flex { margin-bottom: 1.5rem; flex-wrap: wrap; }
 .admin h2 { font-size: 1.9rem; margin-bottom: 1rem; }
 .admin section { margin-block: 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--line); min-width: 0; }
 .admin-grid { display: grid; grid-template-columns: 2fr 3fr; gap: 4rem; }
@@ -10,5 +10,7 @@
 @media (max-width: 800px) {
   .admin-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .admin-row { flex-wrap: wrap; }
+}
+@media (max-width: 960px) {
   #admin-status { top: 65px; }
 }

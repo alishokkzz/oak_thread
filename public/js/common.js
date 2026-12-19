@@ -67,6 +67,9 @@ async function api(url, method = 'GET', body) {
     throw new Error(t('Could not reach the server. Please try again.'));
   });
   if (response.status === 204) return;
+  if (!response.headers.get('content-type')?.includes('application/json')) {
+    throw new Error(t('Open the shop through the Node.js server.'));
+  }
   const data = await response.json();
   if (!response.ok) throw new Error(t(data.error));
   return data;
@@ -75,6 +78,7 @@ async function api(url, method = 'GET', body) {
 // Insert dynamic data as plain text.
 function element(tag, text = '', className = '') {
   const node = document.createElement(tag);
+  if (tag === 'button') node.type = 'button';
   node.className = className;
   node.textContent = text;
   return node;

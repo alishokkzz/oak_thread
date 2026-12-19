@@ -1,58 +1,38 @@
-const subscribeForm    = document.getElementById('subscribe-form');
-const subEmailInput    = document.getElementById('sub-email');
-const emailError       = document.getElementById('email-error');
+const subscribeForm = document.getElementById('subscribe-form');
+const emailInput = document.getElementById('sub-email');
+const emailError = document.getElementById('email-error');
 const subscribeSuccess = document.getElementById('subscribe-success');
+const subscribeButton = subscribeForm.querySelector('button');
 
-if (subscribeForm) {
-  subscribeForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    emailError.textContent = '';
-    emailError.classList.add('hidden');
-    subscribeSuccess.classList.add('hidden');
-
-    const emailValue = subEmailInput.value.trim();
-
-    if (emailValue === '') {
-      showError(emailError, 'Please enter your email address.');
-      subEmailInput.focus();
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (!emailRegex.test(emailValue)) {
-      showError(emailError, 'Please enter a valid email (e.g. you@example.com).');
-      subEmailInput.focus();
-      return;
-    }
-
-    // R4. Проверки выше остались теми же. Теперь ждём записи в базу.
-    const submit = subscribeForm.querySelector('button');
-    submit.disabled = true;
-    try {
-      const response = await fetch('/api/subscriptions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: emailValue })
-      });
-      const data = await response.json();
-
-      if (!response.ok) {
-        showError(emailError, data.error);
-        return;
-      }
-
-      subscribeSuccess.classList.remove('hidden');
-      subscribeForm.reset();
-    } catch (error) {
-      showError(emailError, 'Could not reach the server. Please try again.');
-    } finally {
-      submit.disabled = false;
-    }
-  });
+function showEmailError(message) {
+  emailError.textContent = message;
+  emailError.classList.remove('hidden');
+  emailInput.focus();
 }
 
-function showError(element, message) {
-  element.textContent = t(message);
-  element.classList.remove('hidden');
-}
+subscribeForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  emailError.classList.add('hidden');
+  subscribeSuccess.classList.add('hidden');
+
+  const email = emailInput.value.trim();
+  if (!email) {
+    showEmailError(t('Please enter your email address.'));
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    showEmailError(t('Please enter a valid email (e.g. you@example.com).'));
+    return;
+  }
+
+  subscribeButton.disabled = true;
+  try {
+    await api('/api/subscriptions', 'POST', { email });
+    subscribeForm.reset();
+    subscribeSuccess.classList.remove('hidden');
+  } catch (error) {
+    showEmailError(error.message);
+  } finally {
+    subscribeButton.disabled = false;
+  }
+});
