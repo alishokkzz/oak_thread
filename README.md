@@ -1,66 +1,115 @@
 # Oak & Thread
 
-Учебный магазин одежды из Midterm 2. На главной можно подписаться на новости, в каталоге найти вещь по названию, категории и цене. В полной сборке покупатель оформляет учебный заказ, а администратор меняет каталог и видит заявки. Стек проекта — HTML, CSS, JavaScript, Node.js, Express 5 и PostgreSQL. Рассылки и списания денег нет. Реквизиты карт не собираются.
+We built Oak & Thread for people who want to browse everyday clothing and find our stores in Almaty and Astana. Visitors can search the collection and join the newsletter. Customers can save items in a bag, place a demo order and check its status. Our admin panel lets staff update the catalog, view subscriptions and manage orders. The shop stores orders and email addresses in PostgreSQL. It does not charge cards or send emails.
 
-Ветка **main** содержит общую основу и R4. Здесь карточки пока остаются из Midterm 2. [Полная рабочая версия с корзиной, каталогом из БД, панелью и PDF](https://github.com/alishokkzz/oak_thread/tree/preview) находится в **preview**. Для её запуска выполните `git fetch origin` и `git switch preview` до установки зависимостей.
+[Project slides](docs/presentation.pdf) · [Original Midterm 2 website](https://github.com/alishokkzz/oak_thread/tree/8b7e584e84806e4e8d0d9b0c406814dbc1e8c094)
 
-## Команда и распределение задач
+## Team
 
-| Участник | Зона работы и защиты |
+| GitHub | Main contribution |
 | --- | --- |
-| alishokkzz | Express, PostgreSQL, R4, проверка роли, общая шапка |
-| sholpansarsenbekova | R3, загрузка каталога и новинок, фильтры, карточка |
-| lunarakudaibergenkyzy | Корзина покупателя, оформление заказа, история |
-| Rubickstealer | Панель администратора, подписки, товары и статусы заказов |
+| [alishokkzz](https://github.com/alishokkzz) | Express server, PostgreSQL setup, sign-in, newsletter and shared navigation |
+| [sholpansarsenbekova](https://github.com/sholpansarsenbekova) | Catalog, search, filters, sorting, product details and new arrivals |
+| [lunarakudaibergenkyzy](https://github.com/lunarakudaibergenkyzy) | Shopping bag, quantity changes, checkout and order history |
+| [Rubickstealer](https://github.com/Rubickstealer) | Admin panel, product management, subscription list and order status |
 
-Подробный [план изменений и проверок](docs/TEAM.md) разделён по участникам. Это распределение задач. История Git показывает фактический вклад каждого.
+## Features
+
+- The home page shows the three newest products. Each card opens that product in the shop.
+- Search, category filters and sorting work together. Customers can change quantities before checkout.
+- Each order keeps the product names and prices from checkout, even if staff remove a product later.
+- Visitors can switch between English, Russian and Kazakh and choose a light or dark theme.
+
+## Technologies and structure
+
+We use HTML, CSS and plain JavaScript in the browser, Node.js with Express 5 on the server, and PostgreSQL through the `pg` package.
+
+| Location | What it contains |
+| --- | --- |
+| [public](public/) | The six pages, styles and browser scripts |
+| [server.js](server.js) | Static files, product and newsletter routes, error handling |
+| [auth.js](auth.js) | Registration, sign-in, sessions and role checks |
+| [orders.js](orders.js) | Bag, checkout, order history and status changes |
+| [database](database/) | Table definitions, ten sample products, setup and admin access |
+
+## Local setup
+
+1. Install Git, Node.js 22 or 24 with npm, and PostgreSQL. Start PostgreSQL.
+2. In pgAdmin, connect to the local server. Right-click **Databases**, select **Create → Database** and name it `oak_thread`. Skip this step if the database already exists.
+3. Open a terminal and run the following commands. On Windows PowerShell you can use `npm.cmd` in place of `npm`.
+
+   ```sh
+   git clone https://github.com/alishokkzz/oak_thread.git
+   cd oak_thread
+   npm ci
+   ```
+
+4. Copy [.env.example](.env.example) to `.env` in the project root. In PowerShell use `Copy-Item .env.example .env`. On macOS or Linux use `cp .env.example .env`. Keep your existing `.env` if you already have one.
+5. Set `PGUSER` and `PGPASSWORD` to your local PostgreSQL credentials. Check `PGHOST`, `PGPORT` and `PGDATABASE=oak_thread`. Use double quotes around a password containing a # character. Keep `.env` private.
+6. Create the tables and start the shop.
+
+   ```sh
+   npm run setup
+   npm start
+   ```
+
+   Setup runs [schema.sql](database/schema.sql) and loads [seed.sql](database/seed.sql) only when the catalog is empty. On later visits, run just `npm start`.
+7. Open [the shop](http://localhost:3000/) using the running Node.js server. [The catalog API](http://localhost:3000/api/products) returns ten products on a fresh database. Product photos load from Unsplash and need internet access.
+
+### Customer and admin accounts
+
+Open [My account](http://localhost:3000/account.html) and choose **Create an account**. Use an email and a password of 8 to 128 characters. New accounts start as customers.
+
+To manage the shop, register a separate account. In a second terminal in the project root, replace the example email with the registered address and run this command.
+
+```sh
+node database/make-admin.js owner@example.com
+```
+
+Sign in with that account or refresh its profile. Choose **My account → Admin panel**. Only admins see this button. To test both roles at once, open the customer account in a private window.
+
+Stop the server with Ctrl+C. After a restart, sign in again. Products, subscriptions, bags and orders stay in the database.
 
 ## Fixes
 
-| Что заметили | Что изменили | Файлы |
+| Feedback or issue | What we changed | Files |
 | --- | --- | --- |
-| Отзыв преподавателя — кнопка темы в центре шапки выглядела неудачно | Поставили компактную кнопку с луной и солнцем справа, рядом с языком и профилем. Выбор сохраняется между страницами | public/*.html, public/style.css, public/js/common.js |
-| В исходном коде ссылки на карты и соцсети вели на # | Добавили маршруты к адресам из проекта, ссылки на рассылку и часы работы | public/stores.html и подвал всех страниц |
-| У фото в окне товара был пустой src | Задали исходное фото и заменяем его при выборе вещи | public/shop.html, public/js/shop.js |
-| Подписка подтверждалась до сохранения адреса | Показываем успех после 201, повторный адрес даёт ошибку 400 | public/js/index.js, server.js |
-| На узких экранах меню и поля могли выходить за край | Свернули меню, добавили переносы, на телефоне поставили поля друг под другом | public/style.css, public/js/common.js |
+| The theme switch looked out of place in the middle of the header. | We moved it to the right beside language and account controls. The theme stays the same across pages. | `public/*.html`, `public/style.css`, `public/js/common.js` |
+| Some links led to the top of the page. | We linked the stores to maps and added footer links to the newsletter and opening hours. | `public/stores.html`, `public/*.html` |
+| The product dialog started with an empty image source. | We set an initial image and update it when a visitor selects a product. | `public/shop.html`, `public/js/shop.js` |
+| The newsletter form showed success before saving the address. | We wait for the server and show an error for a duplicate email. | `public/js/index.js`, `public/js/common.js`, `server.js` |
+| The menu and forms could overflow on small screens. | We added a collapsible menu and stacked fields on narrow screens. | `public/style.css`, `public/js/common.js` |
 
-## Запуск с нуля
+## API
 
-1. Установите Node.js 22 или 24 с npm, PostgreSQL и Git. В PowerShell проверьте `node -v` и `npm.cmd -v`. Если команд нет, установите Node.js LTS с npm и заново откройте терминал.
-2. В pgAdmin откройте сервер PostgreSQL. В разделе Databases создайте пустую базу `oak_thread`. Для старой базы из Starter пропустите создание. Таблицы создаются через IF NOT EXISTS.
-3. Откройте терминал в папке проекта. Для чистой установки выполните команды ниже. Если .env уже есть, пропустите последнюю команду.
+The browser sends JSON. Errors return an `error` message. A successful delete has no response body. Protected routes return 401 for a guest and 403 for the wrong role.
 
-```powershell
-npm.cmd ci
-Copy-Item .env.example .env
-```
+| Method | Route | Action | Success | Input error |
+| --- | --- | --- | --- | --- |
+| GET | `/api/products` | List products, newest first | 200 | — |
+| POST | `/api/products` | Add a product as an admin | 201 | 400 |
+| DELETE | `/api/products/:id` | Remove a product as an admin | 204 | 404 |
+| POST | `/api/subscriptions` | Save a newsletter email | 201 | 400 |
+| GET | `/api/subscriptions` | List sign-ups as an admin | 200 | — |
 
-4. Откройте .env. Укажите пароль своей базы в PGPASSWORD, проверьте PGHOST, PGPORT, PGUSER и PGDATABASE. Если в пароле есть #, заключите значение в двойные кавычки. Файл остаётся локальным.
-5. Выполните `npm.cmd run setup` и затем `npm.cmd start`. Команда setup создаёт таблицы из database/schema.sql и запускает database/seed.sql только для пустого каталога. В новой базе будет 10 товаров. На следующих запусках достаточно `npm.cmd start`. Остановка — Ctrl+C.
-6. Откройте [сайт](http://localhost:3000/) и [JSON каталога](http://localhost:3000/api/products). Если localhost не открывается, используйте [127.0.0.1](http://127.0.0.1:3000/) во всех вкладках. Для фотографий с Unsplash нужен интернет.
-7. В [профиле](http://localhost:3000/account.html) зарегистрируйте собственный тестовый адрес и придумайте пароль от 8 до 128 символов. Чтобы выдать этому аккаунту доступ администратора, откройте второй терминал в корне проекта, замените адрес в `node database/make-admin.js owner@example.com` на свой и выполните команду. Обновите профиль. Для роли покупателя заведите другой аккаунт в отдельном профиле браузера.
+A product needs a name, category, positive whole-dollar price, HTTPS image URL and description. A subscription needs one valid email address.
 
-Сервер слушает только локальный адрес. Пароли обрабатываются через scrypt с отдельной случайной солью. В cookie находится случайный идентификатор сессии. После двух часов или перезапуска сервера войдите заново. Записи в PostgreSQL сохраняются.
+| Method | Route | Action |
+| --- | --- | --- |
+| POST | `/api/register`, `/api/login`, `/api/logout` | Create an account, start or end a session |
+| GET | `/api/me` | Read the current account or return null |
+| GET, POST | `/api/cart` | Read the bag or add a product |
+| PUT, DELETE | `/api/cart/:id` | Change the quantity or remove a product |
+| GET, POST | `/api/orders` | Read order history or check out |
+| GET | `/api/admin/orders` | View all orders with customer emails |
+| PATCH | `/api/admin/orders/:id` | Set the status to New, Ready, Completed or Cancelled |
 
-## Пять обязательных маршрутов
+## Database
 
-| Метод | Путь | Что делает | Ответ |
-| --- | --- | --- | --- |
-| GET | /api/products | Каталог, новые сверху | 200, массив |
-| POST | /api/products | Администратор добавляет товар | 201 / 400 |
-| DELETE | /api/products/:id | Администратор удаляет товар | 204 / 404 |
-| POST | /api/subscriptions | Запись email из формы R4 | 201 / 400 |
-| GET | /api/subscriptions | Администратор просматривает заявки | 200, массив |
-
-POST принимает JSON. Товар требует name, category, price в целых долларах, image с HTTPS и description. У подписки только email. Параметры SQL передаются через $1, $2 и т. д. При неверных данных приходит JSON с полем error, у 204 нет тела. Без сессии защищённые запросы возвращают 401, при чужой роли 403, ошибки базы дают 500 и запись в терминале.
-
-## Таблицы PostgreSQL
-
-| Таблица | Поля и правила |
+| Table | Fields and rules |
 | --- | --- |
-| products | id SERIAL PK, name VARCHAR(120), category VARCHAR(30) из четырёх вариантов, price INTEGER > 0, image TEXT, description TEXT |
-| subscriptions | id SERIAL PK, email VARCHAR(254) UNIQUE, created_at TIMESTAMPTZ |
-| users | id SERIAL PK, email VARCHAR(254) UNIQUE, password_hash TEXT, role customer или admin, created_at TIMESTAMPTZ |
-
-Дополнительно POST /api/register создаёт покупателя, POST /api/login открывает сессию, GET /api/me показывает текущий профиль, POST /api/logout завершает сессию. Данные для входа передаются полями email и password.
+| `products` | `id SERIAL` primary key, `name VARCHAR(120)`, `category VARCHAR(30)`, `price INTEGER` above zero, `image TEXT`, `description TEXT` |
+| `subscriptions` | `id SERIAL` primary key, unique `email VARCHAR(254)`, `created_at TIMESTAMPTZ` |
+| `users` | `id SERIAL` primary key, unique `email VARCHAR(254)`, `password_hash TEXT`, `role VARCHAR(10)` (customer or admin), `created_at TIMESTAMPTZ` |
+| `cart_items` | `user_id` and `product_id` reference users and products and form the primary key. `quantity` ranges from 1 to 99. |
+| `orders` | `id SERIAL` primary key, `user_id` references users, `items JSONB`, `total BIGINT`, `status VARCHAR(12)`, `created_at TIMESTAMPTZ` |
